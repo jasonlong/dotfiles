@@ -63,6 +63,15 @@ if [ -d "$HOME/dev/app-bb" ]; then
   link_file "$DOTFILES/pi/projects/app-bb/APPEND_SYSTEM.md" "$HOME/dev/app-bb/.pi/APPEND_SYSTEM.md"
 fi
 
+# Project-local agent skills and shim stash for app-bb, kept out of the repo
+if [ -d "$HOME/dev/app-bb/.git" ]; then
+  link_dir "$DOTFILES/agent-skills/app-bb/shim"  "$HOME/dev/app-bb/.agents/skills/shim"
+  link_dir "$DOTFILES/agent-skills/app-bb/shims" "$HOME/dev/app-bb/.agents/shims"
+  for pattern in '.agents/skills/shim' '.agents/shims'; do
+    grep -qxF "$pattern" "$HOME/dev/app-bb/.git/info/exclude" || echo "$pattern" >> "$HOME/dev/app-bb/.git/info/exclude"
+  done
+fi
+
 # Hammerspoon lives in ~/
 link_dir "$DOTFILES/hammerspoon" "$HOME/.hammerspoon"
 
