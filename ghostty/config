@@ -1,9 +1,16 @@
-#auto-update = on
-#auto-update-channel = tip
+auto-update = check
+auto-update-channel = tip
 
 
 #font-family = Geist Mono
 font-family = MonaLisaCode Trial
+
+#font-family = Monaspace Neon
+#font-feature = ss01, ss02
+
+#font-family = Paper Mono
+#font-feature = ss01, ss03, ss04, cv01, zero
+
 #font-family = TX-02
 #font-family = MD IO Trial
 font-style = Regular
@@ -13,7 +20,8 @@ font-size = 14
 adjust-cell-height = 15%
 
 macos-icon = custom
-macos-custom-icon = ~/dev/ghostty-theme-icons/icons/poimandres-storm/poimandres-storm.icns
+#macos-custom-icon = ~/dev/ghostty-theme-icons/icons/poimandres-storm/poimandres-storm.icns
+macos-custom-icon = ~/Documents/App Replacement Icons/ghostty-macos27.icns
 macos-option-as-alt = true
 macos-titlebar-proxy-icon = hidden
 window-colorspace = display-p3
@@ -22,8 +30,8 @@ window-padding-y = 2
 
 theme = dark:Poimandres,light:Poimandres Storm
 
-background-opacity = 0.97
-background-blur-radius = 20
+#background-opacity = 0.97
+#background-blur-radius = 20
 
 mouse-hide-while-typing = true
 mouse-shift-capture = true

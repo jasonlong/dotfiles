@@ -59,7 +59,6 @@ done
 
 # Project-local Pi config
 if [ -d "$HOME/dev/app-bb" ]; then
-  link_dir "$DOTFILES/pi/projects/app-bb/skills" "$HOME/dev/app-bb/.pi/skills"
   link_file "$DOTFILES/pi/projects/app-bb/APPEND_SYSTEM.md" "$HOME/dev/app-bb/.pi/APPEND_SYSTEM.md"
 fi
 
@@ -71,6 +70,11 @@ if [ -d "$HOME/dev/app-bb/.git" ]; then
     grep -qxF "$pattern" "$HOME/dev/app-bb/.git/info/exclude" || echo "$pattern" >> "$HOME/dev/app-bb/.git/info/exclude"
   done
 fi
+
+# Shim skill, shared with Claude Code and Codex through ~/.agents/skills
+link_dir "$DOTFILES/agent-skills/app-bb/shim" "$HOME/.agents/skills/shim"
+link_dir "../../.agents/skills/shim" "$HOME/.claude/skills/shim"
+link_dir "../../.agents/skills/shim" "$HOME/.codex/skills/shim"
 
 # Hammerspoon lives in ~/
 link_dir "$DOTFILES/hammerspoon" "$HOME/.hammerspoon"
