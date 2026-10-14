@@ -1,14 +1,17 @@
 {
-  "lastChangelogVersion": "0.80.3",
+  "lastChangelogVersion": "0.84.4",
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-5.5",
+  "defaultModel": "gpt-5.6-sol",
   "packages": [
     "npm:@dreki-gg/pi-context7",
     "npm:pi-simplify",
-    "npm:pi-agent-browser-native"
+    "npm:pi-agent-browser-native",
+    "npm:@hypabolic/pi-hypa",
+    "npm:pi-web-access"
   ],
   "theme": "poimandres-light",
-  "hideThinkingBlock": true,
+  "hideThinkingBlock": false,
   "quietStartup": true,
-  "defaultThinkingLevel": "medium"
+  "enableSkillCommands": false,
+  "defaultThinkingLevel": "high"
 }
