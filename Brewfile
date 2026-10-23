@@ -1,12 +1,7 @@
-tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git"
-tap "f1bonacc1/tap"
-tap "iina/mpv-iina"
 tap "jasonlong/tap", trusted: true
-tap "modem-dev/tap"
-tap "openhue/cli"
 tap "planetscale/tap"
+tap "protonpass/tap"
 tap "rjyo/moshi"
-tap "steipete/tap"
 # Portable Foreign Function Interface library
 brew "libffi"
 # Open-source, cross-platform JavaScript runtime environment
@@ -161,6 +156,8 @@ brew "yt-dlp"
 brew "zoxide"
 # The PlanetScale CLI
 brew "planetscale/tap/pscale", trusted: true
+# Proton Pass CLI - Command-line interface for Proton Pass
+brew "protonpass/tap/pass-cli", trusted: true
 # Portable daemon + CLI that bridges AI coding agents to the Moshi mobile app
 brew "rjyo/moshi/moshi-hook", trusted: true
 # Menu bar calendar with meeting reminders
@@ -188,10 +185,9 @@ go "github.com/planetscale/enumcheck"
 go "mvdan.cc/gofumpt"
 go "github.com/golangci/golangci-lint/v2/cmd/golangci-lint"
 go "github.com/google/yamlfmt/cmd/yamlfmt"
-npm "@a5c-ai/babysitter-pi"
-npm "@dreki-gg/pi-context7"
-npm "@earendil-works/pi-coding-agent"
-npm "@readwise/cli"
-npm "eslint_d"
-npm "pi-simplify"
-npm "vscode-langservers-extracted"
+npm "@olrtg/emmet-language-server"
+npm "@tailwindcss/language-server"
+npm "corepack"
+npm "typescript-language-server"
+npm "typescript"
+npm "vercel"

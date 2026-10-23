@@ -2,6 +2,18 @@
 
 **Leader Key:** `<Space>`
 
+## Custom Shortcuts
+
+| Key | Description |
+|-----|-------------|
+| `<Esc>` (Normal) | Clear search highlight |
+| `<Leader>ww` | Save buffer |
+| `<Leader>W` | Save all buffers |
+| `<Leader>qq` | Quit all |
+| `gco` | Toggle comments on matching bracket lines |
+| `;` | Leap to a location using two characters |
+| `<Leader>gg` | Open Neogit |
+
 ## Buffer Operations (`<Leader>b`)
 
 | Key | Description |
@@ -26,6 +38,7 @@
 | `<Leader>eo` | Edit options (10_options.lua) |
 | `<Leader>ep` | Edit plugins (40_plugins.lua) |
 | `<Leader>eq` | Toggle quickfix window |
+| `<Leader>eQ` | Toggle location list window |
 
 ## Find/Pick (`<Leader>f`)
 
@@ -46,8 +59,6 @@
 | `<Leader>fR` | LSP references |
 | `<Leader>fs` | LSP symbols (workspace) |
 | `<Leader>fS` | LSP symbols (document) |
-| `<Leader>fv` | Visit paths (all) |
-| `<Leader>fV` | Visit paths (cwd) |
 | `<Leader>f/` | Search "/" history |
 | `<Leader>f:` | Search ":" history |
 
@@ -77,8 +88,9 @@
 | `<Leader>lf` | Format buffer/selection |
 | `<Leader>lh` | Hover documentation |
 | `<Leader>li` | Go to implementation |
-| `<Leader>lr` | Rename symbol |
-| `<Leader>lR` | Show references |
+| `<Leader>ll` | Run codelens |
+| `<Leader>lr` | Show references |
+| `<Leader>lR` | Rename symbol |
 | `<Leader>ls` | Go to source definition |
 | `<Leader>lt` | Go to type definition |
 
@@ -88,19 +100,9 @@
 |-----|-------------|
 | `<Leader>sn` | New session |
 | `<Leader>sr` | Read/restore session |
+| `<Leader>sR` | Restart Neovim preserving the session |
 | `<Leader>sw` | Write/save session |
 | `<Leader>sd` | Delete session |
-
-## Visits/Labels (`<Leader>v`)
-
-| Key | Description |
-|-----|-------------|
-| `<Leader>vv` | Add "core" label to file |
-| `<Leader>vV` | Remove "core" label |
-| `<Leader>vc` | Pick "core" files (all) |
-| `<Leader>vC` | Pick "core" files (cwd) |
-| `<Leader>vl` | Add custom label |
-| `<Leader>vL` | Remove custom label |
 
 ## Other (`<Leader>o/m/t`)
 
@@ -109,6 +111,8 @@
 | `<Leader>oz` | Zoom toggle window |
 | `<Leader>or` | Resize window to default |
 | `<Leader>ot` | Trim trailing whitespace |
+| `<Leader>ol` | Toggle Poimandres default/storm variant |
+| `<Leader>os` | Sync theme variant with macOS appearance |
 | `<Leader>mt` | Toggle map |
 | `<Leader>mf` | Focus map |
 | `<Leader>ms` | Toggle map side |
@@ -200,7 +204,6 @@
 |-----|-------------|
 | `f/F{char}` | Jump forward/backward to char |
 | `t/T{char}` | Jump till char |
-| `<CR>` | Start jump2d (label jumping) |
 
 ## mini.splitjoin / mini.align
 
@@ -229,8 +232,9 @@
 | `<Tab>` / `<S-Tab>` | Navigate completion |
 | `<CR>` | Accept completion |
 | `<C-e>` | Discard completion |
-| `<C-j>` | Expand snippet |
-| `<C-l>` / `<C-h>` | Next/prev tabstop |
+
+`mini.snippets`, `mini.jump2d`, and `mini.visits` are disabled. LSP snippet
+completion uses Neovim's built-in snippet support.
 
 ## mini.pick (Picker)
 

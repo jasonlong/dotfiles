@@ -35,14 +35,25 @@ local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 now(function()
 	vim.opt.runtimepath:prepend(vim.fn.expand("~/dev/poimandres.nvim"))
 
-	-- Detect macOS appearance and use storm variant for light mode
-	local handle = io.popen("defaults read -g AppleInterfaceStyle 2>/dev/null")
-	local result = handle and handle:read("*a") or ""
-	if handle then handle:close() end
-	local style = result:match("Dark") and "" or "storm"
+	local apply_theme = function(style)
+		require("poimandres").setup({ style = style })
+		vim.cmd("colorscheme poimandres")
+	end
 
-	require("poimandres").setup({ style = style })
-	vim.cmd("colorscheme poimandres")
+	Config.sync_theme = function()
+		-- Preserve the existing macOS appearance to Poimandres variant mapping.
+		local handle = io.popen("defaults read -g AppleInterfaceStyle 2>/dev/null")
+		local result = handle and handle:read("*a") or ""
+		if handle then handle:close() end
+		apply_theme(result:match("Dark") and "" or "storm")
+	end
+
+	Config.toggle_theme = function()
+		local style = require("poimandres.config").options.style
+		apply_theme(style == "storm" and "" or "storm")
+	end
+
+	Config.sync_theme()
 end)
 
 -- Common configuration presets. Example usage:
@@ -128,6 +139,12 @@ now(function()
 	require("mini.notify").setup()
 end)
 
+-- Session management for the existing `<Leader>s` mappings.
+-- Sessions are restored only when explicitly selected (`autoread` defaults off).
+now(function()
+	require("mini.sessions").setup()
+end)
+
 -- User input provider. This replaces `vim.ui.input()` and is also used by MINI
 -- modules that ask for text (for example 'mini.ai', 'mini.surround', and
 -- 'mini.pick' interactive filters) once it is enabled.
@@ -173,7 +190,7 @@ now(function()
 			starter.sections.recent_files(10, true),
 		},
 		footer = function()
-			local ms = (vim.loop.hrtime() - vim.g.start_time) / 1000000
+			local ms = (vim.uv.hrtime() - vim.g.start_time) / 1000000
 			return string.format("⚡ Startup time: %.2f ms", ms)
 		end,
 		content_hooks = {

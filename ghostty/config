@@ -14,7 +14,7 @@ font-family = MonaLisaCode Trial
 #font-family = TX-02
 #font-family = MD IO Trial
 font-style = Regular
-font-size = 14
+font-size = 13
 
 # Leading
 adjust-cell-height = 15%

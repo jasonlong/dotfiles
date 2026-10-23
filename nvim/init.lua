@@ -43,15 +43,35 @@
 -- - `:SomeCommand ...` or `:lua ...` means execute mentioned command.
 
 -- Capture startup time
-vim.g.start_time = vim.loop.hrtime()
+vim.g.start_time = vim.uv.hrtime()
 
--- Use built-in `vim.pack` (Neovim 0.12+) to manage plugins
+-- Define config table to be able to pass data between scripts
+Config = {}
+
+-- Define custom autocommand group and helper before plugin installation hooks.
+local gr = vim.api.nvim_create_augroup('custom-config', {})
+Config.new_autocmd = function(event, pattern, callback, desc)
+  local opts = { group = gr, pattern = pattern, callback = callback, desc = desc }
+  vim.api.nvim_create_autocmd(event, opts)
+end
+
+-- Register hooks before the first `vim.pack.add()` call when needed.
+-- Pass plugin data to callbacks, as in the current MiniMax reference config.
+Config.on_packchanged = function(plugin_name, kinds, callback, desc)
+  local f = function(ev)
+    local name, kind = ev.data.spec.name, ev.data.kind
+    if not (name == plugin_name and vim.tbl_contains(kinds, kind)) then return end
+    if not ev.data.active then vim.cmd.packadd(plugin_name) end
+    callback(ev.data)
+  end
+  Config.new_autocmd('PackChanged', '*', f, desc)
+end
+
+-- Use built-in `vim.pack` (Neovim 0.12+) to manage plugins.
+-- Keep MINI on the latest stable release rather than its development branch.
 vim.pack.add({
   { src = 'https://github.com/nvim-mini/mini.nvim', version = 'v0.18.0' },
 })
-
--- Define config table to be able to pass data between scripts
-_G.Config = {}
 
 -- Set up `now()` / `later()` helpers using 'mini.misc' safely wrappers
 local misc = require('mini.misc')
@@ -59,34 +79,9 @@ Config.now = function(f) misc.safely('now', f) end
 Config.later = function(f) misc.safely('later', f) end
 Config.now_if_args = vim.fn.argc(-1) > 0 and Config.now or Config.later
 
--- Helper to run a callback after a plugin is updated via vim.pack
-Config.on_packchanged = function(plugin_name, kinds, callback, desc)
-  local f = function(ev)
-    local name, kind = ev.data.spec.name, ev.data.kind
-    if not (name == plugin_name and vim.tbl_contains(kinds, kind)) then return end
-    if not ev.data.active then vim.cmd.packadd(plugin_name) end
-    callback()
-  end
-  Config.new_autocmd('PackChanged', '*', f, desc)
-end
-
 -- Helpers for more granular lazy loading
 Config.on_event = function(ev, f) misc.safely('event:' .. ev, f) end
 Config.on_filetype = function(ft, f) misc.safely('filetype:' .. ft, f) end
-
--- Define custom autocommand group and helper to create an autocommand.
--- Autocommands are Neovim's way to define actions that are executed on events
--- (like creating a buffer, setting an option, etc.).
---
--- See also:
--- - `:h autocommand`
--- - `:h nvim_create_augroup()`
--- - `:h nvim_create_autocmd()`
-local gr = vim.api.nvim_create_augroup('custom-config', {})
-_G.Config.new_autocmd = function(event, pattern, callback, desc)
-  local opts = { group = gr, pattern = pattern, callback = callback, desc = desc }
-  vim.api.nvim_create_autocmd(event, opts)
-end
 
 -- Ensure Mason-installed binaries are in PATH before LSP servers are enabled
 vim.env.PATH = vim.fn.stdpath('data') .. '/mason/bin:' .. vim.env.PATH
