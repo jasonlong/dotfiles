@@ -30,12 +30,25 @@ local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 -- Keep syntax accents while using the terminal's foreground and background.
 now(function()
 	vim.opt.runtimepath:prepend(vim.fn.expand("~/dev/poimandres.nvim"))
+	-- NeoRex starts its Neovim with a dedicated listening socket.
+	local in_neorex = vim.v.servername:match("/neorex%-%d+%.nvim%.sock$") ~= nil
+	if in_neorex then
+		vim.opt.runtimepath:append(vim.fn.expand("~/dev/neorex/runtime"))
+		-- External windows fill Rex panes; a Neovim border clips the statusline.
+		vim.o.winborder = "none"
+		-- MiniPick opens with noautocmd, so NeoRex misses its focused float.
+		Config.new_autocmd("User", "MiniPickStart", function()
+			if vim.fn.exists("#neorex#WinEnter") == 1 then
+				vim.api.nvim_exec_autocmds("WinEnter", { group = "neorex", modeline = false })
+			end
+		end, "Show MiniPick in a native NeoRex floating pane")
+	end
 
 	require("config.terminal_theme").setup()
 
 	local apply_default = function()
 		vim.o.termguicolors = true
-		vim.cmd("colorscheme default")
+		vim.cmd.colorscheme(in_neorex and "neorex" or "default")
 	end
 
 	local apply_poimandres = function()
@@ -48,10 +61,10 @@ now(function()
 	end
 
 	Config.toggle_theme = function()
-		if vim.g.colors_name == "default" then
-			apply_poimandres()
-		else
+		if vim.g.colors_name == "poimandres" then
 			apply_default()
+		else
+			apply_poimandres()
 		end
 	end
 
