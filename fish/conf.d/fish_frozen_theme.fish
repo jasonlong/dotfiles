@@ -1,2 +1,2 @@
-# Theme colors are managed by theme_switcher.fish and config.fish
-# This file intentionally left empty to prevent stale dark-mode colors.
+# Theme colors are managed by config.fish.
+# Keep this file empty to prevent stale colors from overriding that configuration.

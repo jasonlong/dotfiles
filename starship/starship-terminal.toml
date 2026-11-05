@@ -1,0 +1,41 @@
+# Inherit the terminal foreground/background; use ANSI accents only for status.
+format = """
+$directory\
+$git_branch\
+$git_metrics\n$character
+"""
+
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"
+vimcmd_symbol = "[↔](bold yellow)"
+
+[battery]
+disabled = true
+
+[cmd_duration]
+format = "$duration"
+
+[directory]
+format = "[$path](bold)"
+
+[git_branch]
+disabled = false
+symbol = ""
+format = "[ $symbol ](dimmed)$branch"
+
+[git_metrics]
+disabled = false
+format = "([ +$added](green))([ -$deleted](red))"
+
+[nodejs]
+disabled = true
+
+[package]
+disabled = true
+
+[ruby]
+disabled = true
+
+[lua]
+disabled = true

@@ -47,7 +47,7 @@ end
 vim.o.breakindent    = true       -- Indent wrapped lines to match line start
 vim.o.breakindentopt = 'list:-1'  -- Add padding for lists (if 'wrap' is set)
 vim.o.colorcolumn    = ''         -- No column indicator
-vim.o.cursorline     = true       -- Enable current line highlighting
+-- vim.o.cursorline     = true       -- Enable current line highlighting
 vim.o.linebreak      = true       -- Wrap lines at 'breakat' (if 'wrap' is set)
 vim.o.list           = true       -- Show helpful text indicators
 vim.o.number         = true       -- Show line numbers
@@ -55,6 +55,7 @@ vim.o.pumheight      = 10         -- Make popup menu smaller
 vim.o.ruler          = false      -- Don't show cursor coordinates
 vim.o.shortmess      = 'CFOSWaco' -- Disable some built-in completion messages
 vim.o.showmode       = false      -- Don't show mode in command line
+vim.o.showtabline    = 0          -- Hide the top tab bar; use `[b` / `]b` to navigate
 vim.o.signcolumn     = 'yes'      -- Always show signcolumn (less flicker)
 vim.o.splitbelow     = true       -- Horizontal splits will be below
 vim.o.splitkeep      = 'screen'   -- Reduce scroll during window split
@@ -120,12 +121,9 @@ local diagnostic_opts = {
   -- Show all diagnostics as underline (for their messages type `<Leader>ld`)
   underline = { severity = { min = 'HINT', max = 'ERROR' } },
 
-  -- Show diagnostic messages inline for current line (errors and warnings)
+  -- Keep diagnostic text in the on-demand popup (<Leader>ld).
   virtual_lines = false,
-  virtual_text = {
-    current_line = true,
-    severity = { min = 'WARN', max = 'ERROR' },
-  },
+  virtual_text = false,
 
   -- Don't update diagnostics when typing
   update_in_insert = false,

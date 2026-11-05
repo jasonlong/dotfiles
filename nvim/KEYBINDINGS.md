@@ -111,8 +111,7 @@
 | `<Leader>oz` | Zoom toggle window |
 | `<Leader>or` | Resize window to default |
 | `<Leader>ot` | Trim trailing whitespace |
-| `<Leader>ol` | Toggle Poimandres default/storm variant |
-| `<Leader>os` | Sync theme variant with macOS appearance |
+| `<Leader>ol` | Toggle transparent default / Poimandres Storm |
 | `<Leader>mt` | Toggle map |
 | `<Leader>mf` | Focus map |
 | `<Leader>ms` | Toggle map side |

@@ -8,10 +8,14 @@ brew "libffi"
 brew "node"
 # Browser automation CLI for AI agents
 brew "agent-browser"
+# Download with resuming and segmented downloading
+brew "aria2"
 # Improved shell history for zsh, bash, fish and nushell
 brew "atuin", restart_service: :changed
 # Programmable completion for Bash 3.2
 brew "bash-completion"
+# Cryptography and SSL/TLS Toolkit
+brew "openssl@3"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # Memory upgrade for your coding agent
@@ -20,6 +24,10 @@ brew "beads"
 brew "biome"
 # Resource monitor. C++ version and continuation of bashtop and bpytop
 brew "btop"
+# Powerful, enterprise-ready, open source web server with automatic HTTPS
+brew "caddy"
+# Ruby environment tool
+brew "chruby"
 # Cloudflare Tunnel client (formerly Argo Tunnel)
 brew "cloudflared"
 # Cross-platform make
@@ -44,6 +52,8 @@ brew "fish"
 brew "flyctl"
 # Command-line fuzzy finder written in Go
 brew "fzf"
+# GNU multiple precision arithmetic library
+brew "gmp"
 # GitHub command-line tool
 brew "gh"
 # Distributed revision control system
@@ -52,8 +62,6 @@ brew "git"
 brew "git-delta"
 # Render markdown on the CLI
 brew "glow"
-# GNU multiple precision arithmetic library
-brew "gmp"
 # Open source programming language to build simple/reliable/efficient software
 brew "go"
 # Open source programming language to build simple/reliable/efficient software
@@ -62,6 +70,8 @@ brew "go@1.26"
 brew "helix"
 # Improved top (interactive process viewer)
 brew "htop"
+# Review-first terminal diff viewer for agent-authored changesets
+brew "hunk"
 # Hypothetical Indexes for PostgreSQL
 brew "hypopg"
 # Tools and libraries to manipulate images in select formats
@@ -80,8 +90,6 @@ brew "libsodium"
 brew "libyaml"
 # Powerful, lightweight programming language
 brew "lua"
-# Web and API based SMTP testing
-brew "mailpit"
 # High performance, distributed memory object caching system
 brew "memcached", restart_service: :changed
 # Syntax-aware git merge driver
@@ -114,10 +122,16 @@ brew "prettierd"
 brew "prettyping"
 # Monitor data's progress through a pipe
 brew "pv"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.14"
+# Tools for and transforming and inspecting PDF files
+brew "qpdf"
 # Install various Ruby versions and implementations
 brew "ruby-build"
 # Ruby version manager
 brew "rbenv"
+# Install Ruby, JRuby, Rubinius, TruffleRuby, or mruby
+brew "ruby-install"
 # Safe, concurrent, practical language
 brew "rust"
 # Easily detect and prevent bugs and anti-patterns in your codebase
@@ -144,6 +158,8 @@ brew "unar"
 brew "uv"
 # High-performance data structure server that primarily serves key/value workloads
 brew "valkey", restart_service: :changed
+# Image processing library
+brew "vips"
 # Internet file retriever
 brew "wget"
 # Port of OpenAI's Whisper model in C/C++

@@ -28,7 +28,7 @@ window-colorspace = display-p3
 window-padding-x = 12
 window-padding-y = 2
 
-theme = dark:Poimandres,light:Poimandres Storm
+theme = Poimandres Storm
 
 #background-opacity = 0.97
 #background-blur-radius = 20

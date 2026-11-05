@@ -11,7 +11,7 @@
 	excludesfile = /Users/jason/.gitignore_global
   editor = nvim
 [interactive]
-  diffFilter = ~/.config/delta-auto-theme.sh --color-only
+  diffFilter = delta --syntax-theme=GitHub --light --color-only
 [delta]
   navigate = true  # use n and N to move between diff sections
 	line-numbers = false
@@ -49,3 +49,5 @@
 	diff = hunk pager
 	show = hunk pager
 	branch = false
+[gpg]
+	program = /usr/local/MacGPG2/bin/gpg

@@ -264,10 +264,9 @@ nmap_leader('mt', '<Cmd>lua MiniMap.toggle()<CR>',       'Toggle')
 
 -- o is for 'Other'. Common usage:
 -- - `<Leader>oz` - toggle between "zoomed" and regular view of current buffer
--- - `<Leader>ol` - toggle between light and dark themes
-nmap_leader('ol', '<Cmd>lua Config.toggle_theme()<CR>',    'Light/dark toggle')
+-- - `<Leader>ol` - toggle transparent default / Poimandres Storm
+nmap_leader('ol', '<Cmd>lua Config.toggle_theme()<CR>',    'Default/Poimandres toggle')
 nmap_leader('or', '<Cmd>lua MiniMisc.resize_window()<CR>', 'Resize to default width')
-nmap_leader('os', '<Cmd>lua Config.sync_theme()<CR>',      'Sync theme with system')
 nmap_leader('ot', '<Cmd>lua MiniTrailspace.trim()<CR>',    'Trim trailspace')
 nmap_leader('oz', '<Cmd>lua MiniMisc.zoom()<CR>',          'Zoom toggle')
 

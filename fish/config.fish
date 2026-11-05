@@ -3,15 +3,11 @@ fish_vi_key_bindings
 # Source secrets (not in version control)
 test -f ~/.config/fish/secrets.fish && source ~/.config/fish/secrets.fish
 
-# Poimandres theme — auto dark/storm based on macOS appearance
-if defaults read -g AppleInterfaceStyle &>/dev/null
-    set -gx STARSHIP_CONFIG ~/dev/dotfiles/starship/starship-poimandres-dark.toml
-    source ~/dev/dotfiles/fish/themes/poimandres.theme
-else
-    set -gx STARSHIP_CONFIG ~/dev/dotfiles/starship/starship-poimandres-storm.toml
-    source ~/dev/dotfiles/fish/themes/poimandres_storm.theme
-end
-sync_hunk_theme
+# Let the terminal palette color Starship; keep Fish's fixed syntax theme.
+# Remove the old prompt hook when this config is sourced in an existing shell.
+functions --erase __theme_switcher
+set -gx STARSHIP_CONFIG ~/dev/dotfiles/starship/starship-terminal.toml
+source ~/dev/dotfiles/fish/themes/poimandres_storm.theme
 
 alias g='git'
 alias b='but'

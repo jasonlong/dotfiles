@@ -27,33 +27,35 @@
 local now, now_if_args, later = Config.now, Config.now_if_args, Config.later
 
 -- Step one ===================================================================
--- Enable color scheme with auto light/dark detection based on macOS appearance.
---
--- See also:
--- - `:h mini.nvim-color-schemes` - list of other color schemes
--- - `:h MiniHues-examples` - how to define highlighting with 'mini.hues'
+-- Keep syntax accents while using the terminal's foreground and background.
 now(function()
 	vim.opt.runtimepath:prepend(vim.fn.expand("~/dev/poimandres.nvim"))
 
-	local apply_theme = function(style)
-		require("poimandres").setup({ style = style })
+	require("config.terminal_theme").setup()
+
+	local apply_default = function()
+		vim.o.termguicolors = true
+		vim.cmd("colorscheme default")
+	end
+
+	local apply_poimandres = function()
+		require("poimandres").setup({
+			style = "storm",
+			transparent = true,
+			terminal_colors = false,
+		})
 		vim.cmd("colorscheme poimandres")
 	end
 
-	Config.sync_theme = function()
-		-- Preserve the existing macOS appearance to Poimandres variant mapping.
-		local handle = io.popen("defaults read -g AppleInterfaceStyle 2>/dev/null")
-		local result = handle and handle:read("*a") or ""
-		if handle then handle:close() end
-		apply_theme(result:match("Dark") and "" or "storm")
-	end
-
 	Config.toggle_theme = function()
-		local style = require("poimandres.config").options.style
-		apply_theme(style == "storm" and "" or "storm")
+		if vim.g.colors_name == "default" then
+			apply_poimandres()
+		else
+			apply_default()
+		end
 	end
 
-	Config.sync_theme()
+	apply_default()
 end)
 
 -- Common configuration presets. Example usage:
@@ -123,9 +125,7 @@ now_if_args(function()
 	-- Restore latest cursor position on file open
 	MiniMisc.setup_restore_cursor()
 
-	-- Synchronize terminal emulator background with Neovim's background to remove
-	-- possibly different color padding around Neovim instance
-	MiniMisc.setup_termbg_sync()
+	-- Leave the terminal background under Rex control.
 end)
 
 -- Notifications provider. Shows all kinds of notifications in the upper right
@@ -206,7 +206,7 @@ end)
 -- - Left most section indicates current mode (text + highlighting).
 -- - Second from left section shows "developer info": Git, diff, diagnostics, LSP.
 -- - Center section shows the name of displayed buffer.
--- - Second to right section shows more buffer info.
+-- - File information appears only for unusual encodings or line endings.
 -- - Right most section shows current cursor coordinates and search results.
 --
 -- See also:
@@ -222,7 +222,10 @@ now(function()
 				local diff = statusline.section_diff({ trunc_width = 75 })
 				local diagnostics = statusline.section_diagnostics({ trunc_width = 75 })
 				local filename = statusline.section_filename({ trunc_width = 140 })
-				local fileinfo = statusline.section_fileinfo({ trunc_width = 120 })
+				local fileinfo = {}
+				local encoding = vim.bo.fileencoding ~= "" and vim.bo.fileencoding or vim.o.encoding
+				if encoding ~= "utf-8" then table.insert(fileinfo, encoding) end
+				if vim.bo.fileformat ~= "unix" then table.insert(fileinfo, vim.bo.fileformat) end
 				local location = "%2l:%-2v"
 
 				return statusline.combine_groups({
@@ -231,18 +234,12 @@ now(function()
 					"%<",
 					{ hl = "MiniStatuslineFilename", strings = { filename } },
 					"%=",
-					{ hl = "MiniStatuslineFileinfo", strings = { fileinfo } },
+					{ hl = "MiniStatuslineFileinfo", strings = fileinfo },
 					{ hl = mode_hl, strings = { location } },
 				})
 			end,
 		},
 	})
-end)
-
--- Tabline. Sets `:h 'tabline'` to show all listed buffers in a line at the top.
--- Buffers are ordered as they were created. Navigate with `[b` and `]b`.
-now(function()
-	require("mini.tabline").setup()
 end)
 
 -- Step two ===================================================================
@@ -389,7 +386,7 @@ later(function()
 	require("mini.bracketed").setup()
 end)
 
--- Remove buffers. Opened files occupy space in tabline and buffer picker.
+-- Remove buffers. Opened files appear in the buffer picker.
 -- When not needed, they can be removed. Example usage:
 -- - `<Leader>bw` - completely wipeout current buffer (see `:h :bwipeout`)
 -- - `<Leader>bW` - completely wipeout current buffer even if it has changes
@@ -683,8 +680,7 @@ later(function()
 	})
 end)
 
--- Visualize and work with indent scope. It visualizes indent scope "at cursor"
--- with animated vertical line. Provides relevant motions and textobjects.
+-- Work with indent scope using motions and textobjects, without drawing a guide.
 -- Example usage:
 -- - `cii` - *c*hange *i*nside *i*ndent scope
 -- - `Vaiai` - *V*isually select *a*round *i*ndent scope and then again
@@ -692,12 +688,10 @@ end)
 -- - `[i` / `]i` - navigate to scope's top / bottom
 --
 -- See also:
--- - `:h MiniIndentscope.gen_animation` - available animation rules
+-- - `:h MiniIndentscope.config` - drawing options and mappings
 later(function()
-	local indentscope = require("mini.indentscope")
-	indentscope.setup({
-		symbol = "│", -- Solid line instead of dashed
-		draw = { animation = indentscope.gen_animation.none() },
+	require("mini.indentscope").setup({
+		draw = { predicate = function() return false end },
 	})
 end)
 
