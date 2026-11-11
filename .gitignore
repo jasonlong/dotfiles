@@ -6,3 +6,4 @@ fish/secrets.fish
 node_modules/
 pi/extensions/context7/
 /agent-skills/**/shims/
+/fish/fish_variables
