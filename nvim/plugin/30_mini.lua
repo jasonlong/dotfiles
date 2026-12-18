@@ -216,7 +216,15 @@ end)
 
 -- Keep the configured line numbers and signs, dimming inactive windows.
 now(function()
-	require("mini.statuscolumn").setup()
+	local statuscolumn = require("mini.statuscolumn")
+	statuscolumn.setup({
+		content = statuscolumn.gen_content.main({
+			{ fold = "%C", lnum = "%l", sign = "%s" },
+			{ format = "=lfs", sep = " " },
+			{ ltype = "virt", lnum = "•" },
+			{ ltype = "wrap", lnum = "↳" },
+		}),
+	})
 end)
 
 -- Statusline. Sets `:h 'statusline'` to show more info in a line below window.
