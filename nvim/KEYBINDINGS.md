@@ -125,6 +125,8 @@
 | `<C-s>` (Insert) | Save and go to Normal |
 | `go` / `gO` | Insert empty line below/above |
 | `gy` / `gp` | Copy/paste system clipboard |
+| `gY` / `gP` (Normal) | Copy to end of line / paste before cursor using the system clipboard |
+| `<C-c>` (Normal) | Clear extra cursors and search highlighting, then redraw |
 | `<C-h/j/k/l>` | Navigate windows |
 | `\h` | Toggle search highlighting |
 
@@ -134,6 +136,8 @@
 |-----|-------------|
 | `[b` / `]b` | Previous/next buffer |
 | `[j` / `]j` | Previous/next jump |
+| `[m` / `]m` | Previous/next extra cursor (Neovim 0.13+) |
+| `[M` / `]M` | First/last extra cursor (Neovim 0.13+) |
 | `[i` / `]i` | Indent scope top/bottom |
 | `[Q` / `]Q` | First/last quickfix |
 

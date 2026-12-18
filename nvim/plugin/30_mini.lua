@@ -214,6 +214,11 @@ now(function()
 	})
 end)
 
+-- Keep the configured line numbers and signs, dimming inactive windows.
+now(function()
+	require("mini.statuscolumn").setup()
+end)
+
 -- Statusline. Sets `:h 'statusline'` to show more info in a line below window.
 -- Example usage:
 -- - Left most section indicates current mode (text + highlighting).

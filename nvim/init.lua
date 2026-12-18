@@ -70,7 +70,7 @@ end
 -- Use built-in `vim.pack` (Neovim 0.12+) to manage plugins.
 -- Keep MINI on the latest stable release rather than its development branch.
 vim.pack.add({
-  { src = 'https://github.com/nvim-mini/mini.nvim', version = 'v0.18.0' },
+  { src = 'https://github.com/nvim-mini/mini.nvim', version = 'v0.19.0' },
 })
 
 -- Set up `now()` / `later()` helpers using 'mini.misc' safely wrappers
